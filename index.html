@@ -1,87 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Crown AI</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    header {
-      padding: 25px;
-      border-bottom: 1px solid #292929;
-      color: #e8c45a;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    main {
-      padding: 90px 20px;
-    }
-
-    h1 {
-      font-size: 42px;
-      margin-bottom: 20px;
-    }
-
-    h1 span {
-      color: #e8c45a;
-    }
-
-    p {
-      color: #aaa;
-      font-size: 17px;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
-    button {
-      background: #e8c45a;
-      color: black;
-      border: none;
-      padding: 15px 30px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    footer {
-      color: #666;
-      padding: 30px;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d"><meta name="description" content="Video Crown AI Studio - turn ideas and images into cinematic videos with AI.">
+<title>Video Crown AI Studio</title><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-
-  <header>👑 VIDEO CROWN AI</header>
-
-  <main>
-    <h1>Create Videos <span>With AI</span></h1>
-
-    <p>
-      Turn your imagination into reality.<br>
-      Create stunning AI videos using text or images.
-    </p>
-
-    <button>Start Creating</button>
-  </main>
-
-  <footer>
-    © 2026 Video Crown AI. All Rights Reserved.
-  </footer>
-
-</body>
-</html>
-
+<header class="topbar"><div class="brand">👑 VIDEO <span>CROWN</span></div><div class="status">Studio foundation</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Your imagination. Your production studio.</div><h1>Create beyond<br><span>the ordinary.</span></h1><p>Build cinematic stories from a text prompt or an image. Video Crown is the starting point for your AI-powered video studio.</p></section>
+<section class="workspace">
+<div class="panel"><h2>Start a new creation</h2><p class="sub">Choose how you want to begin.</p>
+<div class="tabs"><button class="tab active" data-mode="text" type="button">Text to video</button><button class="tab" data-mode="image" type="button">Image to video</button></div>
+<label for="prompt">Scene description</label><textarea id="prompt" placeholder="Describe the scene you want to create..."></textarea>
+<label for="uploadImage">Reference image (optional for now)</label><input id="uploadImage" type="file" accept="image/*">
+<div class="row"><div><label for="duration">Target duration</label><input id="duration" type="text" value="5–10 seconds" readonly></div><div><label for="style">Visual style</label><input id="style" type="text" value="Cinematic" readonly></div></div>
+<button class="primary" id="createButton" type="button">Prepare creation</button><p class="note" id="notice">Prototype only: video rendering is not connected yet. AI provider, secure uploads, user accounts and generation credits will be added in the backend phase.</p>
+</div>
+<aside class="panel"><h2>Creation preview</h2><p class="sub">Your prompt workspace</p><div class="preview"><div class="crown">👑</div><strong id="modeLabel">TEXT TO VIDEO</strong><p id="previewText">Your scene description will appear here as you write.</p><span class="tag">GENERATION NOT CONNECTED</span></div><p class="note">Next milestones: authentication · project storage · reusable characters · AI generation providers · subscriptions and credits.</p></aside>
+</section></main>
+<footer class="footer">© 2026 Video Crown AI · Built for creators</footer><script src="./app.js"></script>
+</body></html>
