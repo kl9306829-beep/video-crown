@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Video Crown AI Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Dashboard</h1>
+  <div class="card">
+    <div id="hello">Loading...</div>
+    <div style="margin-top:12px">Your coins</div>
+    <div class="coins" id="coins">-</div>
+  </div>
+  <div class="card" id="adminBox" style="display:none">Admin account active.</div>
+  <div class="card">
+    <button id="logout">Log out</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+  const sb = supabase.createClient(VC_CONFIG.SUPABASE_URL, VC_CONFIG.SUPABASE_KEY);
+  const $ = (id) => document.getElementById(id);
+
+  async function load() {
+    const { data: s } = await sb.auth.getSession();
+    if (!s.session) { location.href = "index.html"; return; }
+    const user = s.session.user;
+    const { data: p, error } = await sb.from("profiles")
+      .select("display_name, coin_balance, role").eq("id", user.id).single();
+    if (error) { $("hello").textContent = "Could not load profile: " + error.message; return; }
+    $("hello").textContent = "Welcome, " + (p.display_name || user.email);
+    $("coins").textContent = p.coin_balance;
+    if (p.role === "admin") $("adminBox").style.display = "block";
+  }
+
+  $("logout").onclick = async () => { await sb.auth.signOut(); location.href = "index.html"; };
+  load();
+</script>
+</body>
+</html>
