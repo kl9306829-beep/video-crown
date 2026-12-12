@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Crown AI Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Video Crown AI Studio</h1>
+  <div class="card">
+    <div id="nameBox">
+      <label>Full name</label>
+      <input id="name" type="text" autocomplete="name">
+    </div>
+    <label>Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <label>Password (min 8 characters)</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button id="go">Create account</button>
+    <button id="toggle" class="link">I already have an account</button>
+    <div id="msg" class="msg"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+  const sb = supabase.createClient(VC_CONFIG.SUPABASE_URL, VC_CONFIG.SUPABASE_KEY);
+  let signupMode = true;
+  const $ = (id) => document.getElementById(id);
+
+  sb.auth.getSession().then(({ data }) => {
+    if (data.session) location.href = "dashboard.html";
+  });
+
+  $("toggle").onclick = () => {
+    signupMode = !signupMode;
+    $("nameBox").style.display = signupMode ? "block" : "none";
+    $("go").textContent = signupMode ? "Create account" : "Log in";
+    $("toggle").textContent = signupMode ? "I already have an account" : "Create a new account";
+    $("msg").textContent = "";
+  };
+
+  $("go").onclick = async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    $("msg").textContent = "Please wait...";
+    if (signupMode) {
+      const { data, error } = await sb.auth.signUp({
+        email, password,
+        options: { data: { full_name: $("name").value.trim() } }
+      });
+      if (error) { $("msg").textContent = error.message; return; }
+      if (data.session) location.href = "dashboard.html";
+      else $("msg").textContent = "Check your email and tap the confirmation link, then log in.";
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { $("msg").textContent = error.message; return; }
+      location.href = "dashboard.html";
+    }
+  };
+</script>
+</body>
+</html>
