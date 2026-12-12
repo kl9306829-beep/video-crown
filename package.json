@@ -1,0 +1,7 @@
+{
+  "name": "video-crown",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Video Crown AI Studio - text-to-video and image-to-video product foundation",
+  "scripts": { "start": "npx serve ." }
+}
