@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0f1115; color: #f2f2f2; }
+.wrap { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 24px; color: #f5c542; }
+.card { background: #1a1d24; border-radius: 12px; padding: 16px; margin-top: 16px; }
+input { width: 100%; padding: 12px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #333; background: #0f1115; color: #fff; font-size: 16px; }
+button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #f5c542; color: #111; font-size: 16px; font-weight: 700; margin-top: 4px; }
+button.link { background: none; color: #f5c542; font-weight: 400; }
+.msg { margin-top: 10px; font-size: 14px; min-height: 20px; }
+.coins { font-size: 36px; font-weight: 700; color: #f5c542; }
